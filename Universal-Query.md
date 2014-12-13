@@ -64,5 +64,38 @@ DELETE users AS u WHERE id = 3'
 ```
 
 
+### InsertQuery
+
+```php
+use SQLBuilder\Universal\Query\InsertQuery;
+
+$query = new InsertQuery;
+$query->option('LOW_PRIORITY', 'IGNORE');
+$query->insert([ 'name' => 'John', 'confirmed' => true ])->into('users');
+$query->returning('id');
+$sql = $query->toSql($driver, $args);
+```
+
+```sql
+INSERT LOW_PRIORITY IGNORE INTO users (name,confirmed) VALUES (:p1,:p2)
+```
+
+
+### SelectQuery
+
+```php
+use SQLBuilder\Universal\Query\SelectQuery;
+
+$query = new SelectQuery;
+$query->select(array('id', 'name', 'phone', 'address'))
+    ->from('users', 'u')
+    ->join('posts')
+        ->as('p')
+        ->on('p.user_id = u.id')
+    ;
+$query->where('u.name LIKE :name', [ ':name' => '%John%' ]);
+```
+
+
 
 
