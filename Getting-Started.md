@@ -1,6 +1,7 @@
 ### Installation
 
-To use SQLBuilder, you can require the package in your composer.json file:
+To use SQLBuilder, you can require the package in your
+composer.json file:
 
 ```json
 {
@@ -10,7 +11,8 @@ To use SQLBuilder, you can require the package in your composer.json file:
 }
 ```
 
-And then, you can run the command below if you're in the development environment:
+And then, you can run the command below if you're in the
+development environment:
 
 ```
 composer install --dev --prefer-source
@@ -24,13 +26,16 @@ composer install --optimize-autoloader
 
 ### Defining Driver Object
 
-SQLBuilder detect the database platform (mysql, pgsql, sqlite) by checking the driver class instance you pass to it. There are 3 pre-defined driver classes:
+SQLBuilder detects the database platform (mysql, pgsql,
+sqlite) by checking the driver object instance you pass to.
+There are 3 pre-defined driver classes:
 
 - SQLBuilder\Driver\MySQLDriver
 - SQLBuilder\Driver\PgSQLDriver
 - SQLBuilder\Driver\SQLiteDriver
 
-The internal implementation is using the code below to check the driver type, hence it's faster than comparing strings:
+The internal implementation uses the code below to check
+the driver type, and it's faster than comparing strings:
 
 ```php
 if ($driver instanceof MySQLDriver) {
@@ -47,11 +52,16 @@ $driver = new MySQLDriver;
 
 And it's done.
 
-These pre-defined driver classes derives from `SQLBuilder\Driver\BaseDriver`, and `SQLBuilder\Driver\BaseDriver` defines the core methods that can quote strings, quote identifiers, deflate values... and so on.
+These pre-defined driver classes derives from
+`SQLBuilder\Driver\BaseDriver`, and
+`SQLBuilder\Driver\BaseDriver` defines the core methods that
+can quote strings, quote identifiers, deflate values and
+so on...
 
 ### Setting up string quote handler
 
-To quote strings into SQL queries, you can specify the quote handler to your driver object, for example, PDO::quote method:
+To quote strings into SQL queries, you can specify the quote handler to your
+driver object, for example, PDO::quote method:
 
 ```php
 $driver->setQuoter(array($pdo, 'quote'));
@@ -61,7 +71,8 @@ But if you're binding your string value with parameter marker, you don't actuall
 
 ### Preparing ArgumentArray
 
-SQLBuilder deflates your variables into the parameter markers, hence you need to provide an object that can register arguments, that is, `ArgumentArray`.
+SQLBuilder deflates your variables into the parameter markers, hence you need
+to provide an object that can register arguments, that is, `ArgumentArray`.
 
 `Driver` object and `ArgumentArray` is only used when calling `toSQl` method.
 
@@ -99,7 +110,9 @@ SELECT name, phone, address FROM contacts WHERE name LIKE :name
 
 ### Defining Conditions
 
-The `where()` method we used in the above code can take a string and an array as its parameter, and you can call it more than once to generate an `AND` conditions, e.g.,
+The `where()` method we used in the above code can take a
+string and an array as its arguments, and you can call this
+method more than once to append conditions, e.g.,
 
 ```php
 $query->where('name LIKE :name', [ ':name' => '%John%' ])
@@ -107,7 +120,27 @@ $query->where('name LIKE :name', [ ':name' => '%John%' ])
       ;
 ```
 
-The `where()` method also returns a `SQLBuilder\Universal\Syntax\Conditions` object, and the cascading method call will be on this object. e.g.,
+By default, conditions are appended with `AND` operator. if
+you want to append a condition with `OR` operator, you can
+use:
+
+```php
+$query->where()...
+      ->or()->where('...', ...);
+```
+
+You can also explicitly specify `AND` operator:
+
+
+```php
+$query->where()...
+      ->and()->where('...', ...);
+```
+
+The `where()` method also returns a
+`SQLBuilder\Universal\Syntax\Conditions` object, and the
+cascading method calls will be on this object as you
+continue the fluent method calls. e.g.,
 
 ```php
 $query->where()
@@ -117,15 +150,20 @@ $query->where()
       ;
 ```
 
-And the above code would generate following corresponding SQL:
+And the above code would generate the following corresponding SQL:
 
 ```sql
 ... WHERE id = 3 AND confirmed IS TRUE AND code IN (609,3323,689)
 ```
 
-But don't worry about the injected parameters, these parameters were inserted via strict type checking, if you're worrying about security, you may check the source code here:  <https://github.com/c9s/SQLBuilder/blob/master/src/SQLBuilder/Driver/BaseDriver.php#L246>
+But don't worry about the injected parameters, these
+parameters were inserted via strict type checking, if you're
+worrying about security, you may check the source code here:
+<https://github.com/c9s/SQLBuilder/blob/master/src/SQLBuilder/Driver/BaseDriver.php#L246>
 
-Even the parameter is deflating into the SQL query string, I would still suggest you use parameter binding, we will describe the magical `Bind` class in the next section.
+Even the parameter is deflating into the SQL query string, I
+would still suggest you use parameter binding, we will
+describe the magical `Bind` class in the next section.
 
 Here is the table of the operator mapping:
 
@@ -152,7 +190,9 @@ Here is the table of the operator mapping:
 
 ### Binding Parameters
 
-SQLBuilder provides a `Bind` class that helps you define an argument that requires parameter binding, here is a short example of using `Bind` class:
+SQLBuilder provides a `Bind` class that helps you define an
+argument that requires parameter binding, here is a short
+example of using `Bind` class:
 
 ```php
 $query = new UpdateQuery;
@@ -173,10 +213,8 @@ The `toSql` method is actually an shared interface in `SQLBuilder\ToSqlInterface
 public function toSql(BaseDriver $driver, ArgumentArray $args);
 ```
 
-That is, anything implemented with `ToSqlInterface` can be deflated into SQL string through the driver object.
-
-
-
+That is, anything implemented with `ToSqlInterface` can be
+deflated into SQL string through the driver object.
 
 
 
