@@ -185,6 +185,24 @@ Here is the table of the operator mapping:
 |   `( expr )`                     |  `group()`                              |
 |   `AND`                          |  `and()`                                |
 |   `OR`                           |  `or()`                                 |
+|   `REGEXP`                       |  `regexp()`                                 |
+
+### String Matching With Criteria
+
+Using Criteria for `LIKE` expr:
+
+```php
+use SQLBuilder\Criteria;
+
+$query->where()
+      ->like('name', $pat, Criteria::CONTAINS);
+
+$query->where()
+      ->like('name', $pat, Criteria::STARTS_WITH);
+
+$query->where()
+      ->like('name', $pat, Criteria::ENDS_WITH);
+```
 
 
 
