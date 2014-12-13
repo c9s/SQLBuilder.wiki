@@ -127,6 +127,28 @@ But don't worry about the injected parameters, these parameters were inserted vi
 
 Even the parameter is deflating into the SQL query string, I would still suggest you use parameter binding, we will describe the magical `Bind` class in the next section.
 
+Here is the table of the operator mapping:
+
+|   Operator                       |   Method                                |
++----------------------------------+-----------------------------------------+
+|   `=`                            |  `equal($expr, $val)`                   |
+|   `<>`                           |  `notEqual($expr, $val)`                |
+|   `<`                            |  `lessThan($expr, $val)`                |
+|   `<=`                           |  `lessThanOrEqual($expr, $val)`         |
+|   `>`                            |  `greaterThan($expr, $val)`             |
+|   `>=`                           |  `greaterThanOrEqual($expr, $val)`      |
+|   `IS`                           |  `is($expr, $boolean)`                  |
+|   `IS NOT`                       |  `isNot($expr, $boolean)`               |
+|   `IN (...)`                     |  `in($expr, array $values)`             |
+|   `NOT IN (...)`                 |  `notIn($expr, array $values)`          |
+|   `LIKE`                         |  `like($expr, $pattern, $criteria)`     |
+|   `NOT LIKE`                     |  `notLike($expr, $pattern, $criteria)`  |
+|   `BETWEEN {min} AND {max}`      |  `between($expr, $min, $max)`           |
+|   `( expr )`                     |  `group()`                              |
+|   `AND`                          |  `and()`                                |
+|   `OR`                           |  `or()`                                 |
+
+
 
 ### Binding Parameters
 
