@@ -30,7 +30,7 @@ SQLBuilder detect the database platform (mysql, pgsql, sqlite) by checking the d
 - SQLBuilder\Driver\PgSQLDriver
 - SQLBuilder\Driver\SQLiteDriver
 
-The internal implementation is using the code below to check the driver type, hence it's faster than comparing string:
+The internal implementation is using the code below to check the driver type, hence it's faster than comparing strings:
 
 ```php
 if ($driver instanceof MySQLDriver) {
@@ -47,6 +47,8 @@ $driver = new MySQLDriver;
 
 And you're done.
 
+These pre-defined driver classes derives from `SQLBuilder\Driver\BaseDriver`, and `SQLBuilder\Driver\BaseDriver` defines the core methods that can quote strings, quote identifiers, deflate values... and so on.
+
 ### Setting up string quote handler
 
 To quote strings into SQL queries, you can specify the quote handler to your driver object, for example, PDO::quote method:
@@ -56,6 +58,23 @@ $driver->setQuoter(array($pdo, 'quote'));
 ```
 
 But if you're binding your string value with parameter marker, you don't actually need it. we will describe how to bind a value the later section.
+
+### Preparing ArgumentArray
+
+SQLBuilder deflates your variables into the parameter markers, hence you need to provide an object that can register arguments, that is, `ArgumentArray`.
+
+`Driver` object and `ArgumentArray` is only used when calling `toSQl` method.
+
+```php
+use SQLBuilder\ArgumentArray;
+$args = new ArgumentArray;
+
+$query->toSql($driver, $args);
+```
+
+
+
+
 
 
 
