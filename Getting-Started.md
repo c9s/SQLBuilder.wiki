@@ -45,7 +45,7 @@ use SQLBuilder\Driver\MySQLDriver;
 $driver = new MySQLDriver;
 ```
 
-And you're done.
+And it's done.
 
 These pre-defined driver classes derives from `SQLBuilder\Driver\BaseDriver`, and `SQLBuilder\Driver\BaseDriver` defines the core methods that can quote strings, quote identifiers, deflate values... and so on.
 
