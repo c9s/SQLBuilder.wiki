@@ -113,16 +113,22 @@ The `where()` method also returns a `SQLBuilder\Universal\Syntax\Conditions` obj
 $query->where()
       ->equal('id', 3)
       ->is('confirmed' , true)
+      ->in('code', [ 609, 3323, 689 ])
       ;
 ```
 
 And the above code would generate following corresponding SQL:
 
 ```sql
-... WHERE id = 3 AND confirmed IS TRUE
+... WHERE id = 3 AND confirmed IS TRUE AND code IN (609,3323,689)
 ```
 
-Don't worry about the injected parameters! these parameters were inserted via strict type checking, if you're worrying about security, you may check the source code here: <https://github.com/c9s/SQLBuilder/blob/master/src/SQLBuilder/Driver/BaseDriver.php#L246>
+But don't worry about the injected parameters, these parameters were inserted via strict type checking, if you're worrying about security, you may check the source code here:  <https://github.com/c9s/SQLBuilder/blob/master/src/SQLBuilder/Driver/BaseDriver.php#L246>
+
+Even the parameter is deflating into the SQL query string, I would still suggest you use parameter binding, we will describe the magical `Bind` class in the next section.
+
+
+### Binding Parameters
 
 
 
