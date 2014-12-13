@@ -69,8 +69,61 @@ SQLBuilder deflates your variables into the parameter markers, hence you need to
 use SQLBuilder\ArgumentArray;
 $args = new ArgumentArray;
 
-$query->toSql($driver, $args);
+$sql = $query->toSql($driver, $args);
 ```
+
+
+### Building Select Query
+
+```php
+use SQLBuilder\Universal\Query\SelectQuery;
+use SQLBuilder\Driver\MySQLDriver;
+use SQLBuilder\ArgumentArray;
+
+$args = new ArgumentArray;
+$driver = new MySQLDriver;
+
+$query = new SelectQuery;
+$query->select(array('name', 'phone', 'address'))
+      ->from('contacts')
+            ;
+$query->where('name LIKE :name', [ ':name' => '%John%' ]);
+$sql = $query->toSql($driver, $args);
+```
+
+And the generated SQL:
+
+```sql
+SELECT name, phone, address FROM contacts WHERE name LIKE :name
+```
+
+### Defining Conditions
+
+The `where()` method we used in the above code can take a string and an array as its parameter, and you can call it more than once to generate an `AND` conditions, e.g.,
+
+```php
+$query->where('name LIKE :name', [ ':name' => '%John%' ])
+      ->where('address LIKE :address', [ ':address' => '%223%' ])
+      ;
+```
+
+The `where()` method also returns a `SQLBuilder\Universal\Syntax\Conditions` object, and the cascading method call will be on this object. e.g.,
+
+```php
+$query->where()
+      ->equal('id', 3)
+      ->is('confirmed' , true)
+      ;
+```
+
+And the above code would generate following corresponding SQL:
+
+```sql
+... WHERE id = 3 AND confirmed IS TRUE
+```
+
+Don't worry about the injected parameters! these parameters were inserted via strict type checking, if you're worrying about security, you may check the source code here: <https://github.com/c9s/SQLBuilder/blob/master/src/SQLBuilder/Driver/BaseDriver.php#L246>
+
 
 
 
