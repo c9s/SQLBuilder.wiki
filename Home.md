@@ -1,1 +1,4 @@
-Welcome to the SQLBuilder wiki!
+Documentation
+
+- [[Getting Started]]
+- [[Universal Query]]
