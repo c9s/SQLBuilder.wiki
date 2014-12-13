@@ -129,8 +129,8 @@ Even the parameter is deflating into the SQL query string, I would still suggest
 
 Here is the table of the operator mapping:
 
-|:   Operator                     :|:  Method                               :|
-|----------------------------------|-----------------------------------------|
+|    Operator                      |  Method                                 |
+|:--------------------------------:|:---------------------------------------:|
 |   `=`                            |  `equal($expr, $val)`                   |
 |   `<>`                           |  `notEqual($expr, $val)`                |
 |   `<`                            |  `lessThan($expr, $val)`                |
