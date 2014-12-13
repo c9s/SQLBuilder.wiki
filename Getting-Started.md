@@ -130,7 +130,18 @@ Even the parameter is deflating into the SQL query string, I would still suggest
 
 ### Binding Parameters
 
+SQLBuilder provides a `Bind` class that helps you define an argument that requires parameter binding, here is a short example of using `Bind` class:
 
+```php
+$query = new UpdateQuery;
+$query->options('LOW_PRIORITY', 'IGNORE')->update('users')->set([ 
+    'name' => new Bind('name','Mary'),
+]);
+$query->where()
+    ->equal('id', new Bind('id', 3));
+$sql = $query->toSql($driver, $args);
+// UPDATE LOW_PRIORITY IGNORE users SET name = :name WHERE id = :id'
+```
 
 
 
