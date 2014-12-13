@@ -22,7 +22,7 @@ For production environment you can run:
 composer install --optimize-autoloader
 ```
 
-### Defining Driver
+### Defining Driver Object
 
 SQLBuilder detect the database platform (mysql, pgsql, sqlite) by checking the driver class instance you pass to it. There are 3 pre-defined driver classes:
 
@@ -37,6 +37,25 @@ if ($driver instanceof MySQLDriver) {
    // .. do something with MySQL
 }
 ```
+
+To initialize a driver object is easy:
+
+```php
+use SQLBuilder\Driver\MySQLDriver;
+$driver = new MySQLDriver;
+```
+
+And you're done.
+
+### Setting up string quote handler
+
+To quote strings into SQL queries, you can specify the quote handler to your driver object, for example, PDO::quote method:
+
+```php
+$driver->setQuoter(array($pdo, 'quote'));
+```
+
+But if you're binding your string value with parameter marker, you don't actually need it. we will describe how to bind a value the later section.
 
 
 
