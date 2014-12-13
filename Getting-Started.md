@@ -143,6 +143,16 @@ $sql = $query->toSql($driver, $args);
 // UPDATE LOW_PRIORITY IGNORE users SET name = :name WHERE id = :id'
 ```
 
+### toSql method
+
+The `toSql` method is actually an shared interface in `SQLBuilder\ToSqlInterface`, the prototype is:
+
+```php
+public function toSql(BaseDriver $driver, ArgumentArray $args);
+```
+
+That is, anything implemented with `ToSqlInterface` can be deflated into SQL string through the driver object.
+
 
 
 
