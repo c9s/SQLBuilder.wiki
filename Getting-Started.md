@@ -217,7 +217,16 @@ That is, anything implemented with `ToSqlInterface` can be
 deflated into SQL string through the driver object.
 
 
+### Inserting Raw SQL string
 
+If you want to append raw SQL string with complex function call or expression,
+you can use `SQLBuilder\Raw` to wrap your SQL expression up and pass it to the
+query object like just you pass the arguments:
+
+```php
+use SQLBuilder\Raw;
+$query->update(array( 'count' => new Raw('count + 3') ));
+```
 
 
 
