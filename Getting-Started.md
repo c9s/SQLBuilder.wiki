@@ -243,9 +243,11 @@ query object like just you pass the arguments:
 
 ```php
 use SQLBuilder\Raw;
-$query->update(array( 'count' => new Raw('count + 3') ));
+$query->update([ 'count' => new Raw('count + 3') ]);
 ```
 
 
+### SQLBuilder\ToSqlInterface interface
 
+Anything implemented with `SQLBuilder\ToSqlInterface` interface can be passed to `BaseDriver::deflate()` method to generate SQL string and query arguments.
 
