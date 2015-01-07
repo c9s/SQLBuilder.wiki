@@ -223,6 +223,19 @@ $sql = $query->toSql($driver, $args);
 // UPDATE LOW_PRIORITY IGNORE users SET name = :name WHERE id = :id'
 ```
 
+If you want to build a query with question mark, you can pass `ParamMarker` class to the query:
+
+```php
+$query = new UpdateQuery;
+$query->options('LOW_PRIORITY', 'IGNORE')->update('users')->set([ 
+    'name' => new ParamMarker('John'),
+]);
+$query->where()
+    ->equal('id', new ParamMarker(3));
+$sql = $query->toSql($driver, $args);
+// UPDATE LOW_PRIORITY IGNORE users SET name = ? WHERE id = ?'
+```
+
 ### toSql method
 
 The `toSql` method is actually an shared interface in `SQLBuilder\ToSqlInterface`, the prototype is:
