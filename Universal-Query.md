@@ -71,13 +71,13 @@ use SQLBuilder\Universal\Query\InsertQuery;
 
 $query = new InsertQuery;
 $query->option('LOW_PRIORITY', 'IGNORE');
-$query->insert([ 'name' => 'John', 'confirmed' => true ])->into('users');
+$query->insert([ 'name' => new Bind('name', 'John'), 'confirmed' => new Bind('confirmed', true) ])->into('users');
 $query->returning('id');
 $sql = $query->toSql($driver, $args);
 ```
 
 ```sql
-INSERT LOW_PRIORITY IGNORE INTO users (name,confirmed) VALUES (:p1,:p2)
+INSERT LOW_PRIORITY IGNORE INTO users (name,confirmed) VALUES (:name,:confirmed)
 ```
 
 
