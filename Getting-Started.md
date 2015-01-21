@@ -30,9 +30,9 @@ SQLBuilder detects the database platform (mysql, pgsql,
 sqlite) by checking the driver object instance you pass to.
 There are 3 pre-defined driver classes:
 
-- SQLBuilder\Driver\MySQLDriver
-- SQLBuilder\Driver\PgSQLDriver
-- SQLBuilder\Driver\SQLiteDriver
+- `SQLBuilder\Driver\MySQLDriver`
+- `SQLBuilder\Driver\PgSQLDriver`
+- `SQLBuilder\Driver\SQLiteDriver`
 
 The internal implementation uses the code below to check
 the driver type, and it's faster than comparing strings:
@@ -57,6 +57,17 @@ These pre-defined driver classes derives from
 `SQLBuilder\Driver\BaseDriver` defines the core methods that
 can quote strings, quote identifiers, deflate values and
 so on...
+
+You can also use the PDO* Drivers if you already have PDO connection object:
+
+```php
+use SQLBuilder\Driver\PDOMySQLDriver;
+use PDO;
+$pdo = new PDO('mysql;....');
+$driver = new PDOMySQLDriver($pdo);
+```
+
+The constructor of PDO*Driver classes accepts PDO object as its first parameter. it will also setup `PDO::quote` method as the default quote handler.
 
 ### Setting up string quote handler
 
