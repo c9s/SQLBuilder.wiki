@@ -1,4 +1,4 @@
-`SQLBuilder\SyntaxExtender` let you register a customized method name to a syntax class:
+`SQLBuilder\SyntaxExtender` let you map customized method name to syntax class:
 
 Basically it passes the method arguments to the constructor of the syntax class that is registered to the query object.
 
