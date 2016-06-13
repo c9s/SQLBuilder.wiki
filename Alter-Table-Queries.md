@@ -14,7 +14,11 @@ $q = new AlterTableQuery('products');
 $q->dropColumnByName('name');
 ```
 
-### Rename Column (pgsql only)
+### Rename Column
+
+AlterTableQuery class supports cross-platform column renaming, the premise is that you have to provide Column object,
+since MySQL database doesn't support rename syntax, this query class generates "change column" instead "rename column",
+hence the column object must have the full definitions for the change column query.
 
 ```php
 $q = new AlterTableQuery('products');
