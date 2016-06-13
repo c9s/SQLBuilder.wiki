@@ -8,14 +8,14 @@ use SQLBuilder\Universal\Query\AlterTableQuery;
 ```
 
 
-### Drop Column By Name
+### dropColumnByName
 
 ```php
 $q = new AlterTableQuery('products');
 $q->dropColumnByName('name');
 ```
 
-### Rename Column
+### renameColumn
 
 AlterTableQuery class supports cross-platform column renaming, the premise is that you have to provide Column object,
 since MySQL database doesn't support rename syntax, this query class generates "change column" instead "rename column",
@@ -26,7 +26,9 @@ $q = new AlterTableQuery('products');
 $q->renameColumn(new Column('name'), new Column('title', 'varchar(30)'));
 ```
 
-### Modify Column
+### modifyColumn
+
+`modifyColumn` is basically the same as MySQL's modify column, therefore you need to provide the column definition by using the column object:
 
 ```php
 // Column type is required for MySQL to modify
