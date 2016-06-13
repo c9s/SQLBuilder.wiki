@@ -48,3 +48,11 @@ $q = new AlterTableQuery('products');
 $q->orderBy([ 'name', 'price', 'quantity' ]);
 ```
 
+### rename
+
+The `rename` method renames the table name:
+
+```php
+$q = new AlterTableQuery('products');
+$q->rename('products_new');
+```
