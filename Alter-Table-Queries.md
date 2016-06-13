@@ -1,6 +1,7 @@
 Used Classes:
 
 ```php
+use SQLBuilder\Universal\Syntax\Column;
 use SQLBuilder\Universal\Query\CreateTableQuery;
 use SQLBuilder\Universal\Query\DropTableQuery;
 use SQLBuilder\Universal\Query\AlterTableQuery;
