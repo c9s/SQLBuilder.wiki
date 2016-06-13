@@ -28,7 +28,7 @@ $q->renameColumn(new Column('name'), new Column('title', 'varchar(30)'));
 
 ### modifyColumn
 
-`modifyColumn` is basically the same syntax as MySQL's modify column, therefore you need to provide the column definition by using the column object:
+[MYSQL Only] `modifyColumn` builds the same syntax as MySQL's modify column, therefore you need to provide the column definition by using the column object:
 
 ```php
 // Column type is required for MySQL to modify
@@ -41,7 +41,7 @@ $q->modifyColumn($column);
 
 ### orderBy
 
-The `orderBy` method only supports MySQL, it builds the same syntax as MySQL's `ALTER TABLE ... ORDERR BY`.
+[MYSQL Only] The `orderBy` method only supports MySQL, it builds the same syntax as MySQL's `ALTER TABLE ... ORDERR BY`.
 
 ```php
 $q = new AlterTableQuery('products');
@@ -56,3 +56,8 @@ The `rename` method renames the table name:
 $q = new AlterTableQuery('products');
 $q->rename('products_new');
 ```
+
+
+### dropPrimaryKey
+
+[MYSQL Only] `dropPrimaryKey` drops the primary key from the table. 
