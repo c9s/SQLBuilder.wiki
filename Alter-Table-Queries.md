@@ -28,7 +28,7 @@ $q->renameColumn(new Column('name'), new Column('title', 'varchar(30)'));
 
 ### modifyColumn
 
-`modifyColumn` is basically the same as MySQL's modify column, therefore you need to provide the column definition by using the column object:
+`modifyColumn` is basically the same syntax as MySQL's modify column, therefore you need to provide the column definition by using the column object:
 
 ```php
 // Column type is required for MySQL to modify
@@ -38,3 +38,13 @@ $column->null();
 $q = new AlterTableQuery('products');
 $q->modifyColumn($column);
 ```
+
+### orderBy
+
+The `orderBy` method only supports MySQL, it builds the same syntax as MySQL's `ALTER TABLE ... ORDERR BY`.
+
+```php
+$q = new AlterTableQuery('products');
+$q->orderBy([ 'name', 'price', 'quantity' ]);
+```
+
