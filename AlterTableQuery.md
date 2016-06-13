@@ -61,3 +61,7 @@ $q->rename('products_new');
 ### dropPrimaryKey
 
 [MYSQL Only] `dropPrimaryKey` drops the primary key from the table. 
+
+### dropIndex($indexName)
+
+[MySQL Only] `dropIndex` drops the index from the table.
