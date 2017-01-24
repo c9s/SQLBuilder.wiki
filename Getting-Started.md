@@ -3,20 +3,7 @@
 To install sqlbuilder, simply run composer require:
 
 ```
-composer require corneltek/sqlbuilder
-```
-
-And then, you can run the command below if you're in the
-development environment:
-
-```
-composer install --dev --prefer-source
-```
-
-For production environment you can run:
-
-```
-composer install --optimize-autoloader
+composer require corneltek/sqlbuilder 4.0.x-dev
 ```
 
 ### Defining Driver Object
