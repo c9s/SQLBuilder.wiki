@@ -1,14 +1,9 @@
 ### Installation
 
-To use SQLBuilder, you can require the package in your
-composer.json file:
+To install sqlbuilder, simply run composer require:
 
-```json
-{
-    "require": {
-        "corneltek/sqlbuilder": "2~"
-    }
-}
+```
+composer require corneltek/sqlbuilder
 ```
 
 And then, you can run the command below if you're in the
