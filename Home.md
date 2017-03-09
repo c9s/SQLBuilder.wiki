@@ -6,3 +6,5 @@ Documentation
 - [[MySQL Query]]
 
 - [[Extending Syntax]]
+
+- [[UUID Query]]
